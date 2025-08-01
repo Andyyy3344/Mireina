@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Día de la Novia amorchito de mi vida</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #000;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      border: 2px solid #ff69b4;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #ff69b4;
+      background-color: #111;
+      margin-top: 50px;
+    }
+
+    h1 {
+      color: #ff69b4;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      color: #ccc;
+      margin-top: 0;
+    }
+
+    img.card-img {
+      width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #ff69b4;
+      margin: 20px 0;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin: 15px 0;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 0 10px #ff69b4;
+      transition: background 0.3s;
+    }
+
+    .button:hover {
+      background-color: #ff85c1;
+    }
+
+    .mensaje-oculto {
+      display: none;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ffe4f5;
+      font-size: 1.2rem;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lluvia"></canvas>
+
+  <div class="card">
+    <h1>Feliz Día de la Novia</h1>
+    <h2>1 de Agosto</h2>
+    <img class="card-img" src="images/angie-zw7NnEaST8Y-unsplash.jpg" alt="Campo de girasoles" />
+    <p>En este día especial, quiero que sepas...</p>
+    <p>Eres el sol que ilumina mis días como este campo de girasoles mi niña hermosha.</p>
+    <button class="button" onclick="mostrarMensaje()">💖 Haz clic, mi amor</button>
+    <p class="mensaje-oculto" id="mensajeBonito">Te amo mucho, mi princesita hermosha 🌻</p>
+    <p style="margin-top: 25px;">Cada latido de mi corazón lleva tu nombre. Feliz 1 de agosto, mi vida.</p>
+  </div>
+
+  <script>
+    function mostrarMensaje() {
+      document.getElementById("mensajeBonito").style.display = "block";
+    }
+
+    const canvas = document.getElementById("lluvia");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const sunflower = new Image();
+    sunflower.src = "images/angie-zw7NnEaST8Y-unsplash.jpg"; // imagen como partícula
+
+    const maxFlowers = 30;
+    const flowers = [];
+
+    for (let i = 0; i < maxFlowers; i++) {
+      flowers.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        size: Math.random() * 40 + 20,
+        speed: Math.random() * 2 + 1
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      flowers.forEach(f => {
+        ctx.drawImage(sunflower, f.x, f.y, f.size, f.size);
+        f.y += f.speed;
+        if (f.y > canvas.height) {
+          f.y = -f.size;
+          f.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(draw);
+    }
+
+    sunflower.onload = () => {
+      draw();
+    };
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
+
